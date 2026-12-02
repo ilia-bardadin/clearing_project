@@ -1,0 +1,17 @@
+Повторная проверка через адаптер курса, 02.12.2026 (Москва).
+Модель: qwen3.6-35b-a3b/latest.
+
+Запрос без имени инструмента
+Для ДЗ 3 проверь, доступен ли открытый подтверждённый PDF для DOI 10.3390/ijtm6010007 в локальной библиотеке /Users/ila/My_files/SHAD/AI_agents/clearing_project/literature. Воспользуйся инструментом, который принимает DOI как идентификатор статьи и возвращает структурированный статус и путь к проверенному файлу. Если подходящего инструмента или файла нет, сообщи об этом.
+
+Фрагмент терминала
+  ▸ fetch_paper paper-fetch-mcp
+    query: 10.3390/ijtm6010007
+    formats: pdf
+
+**Результат проверки:**
+
+- **Статья:** *Optical Coherence Tomography with Fluorescein Optical Clearing for Transscleral Image Guidance*
+- **DOI:** 10.3390/ijtm6010007
+- **Статус:** ✅ открытый подтверждённый PDF найден
+- **Путь к подтверждённому файлу:** `/Users/ila/My_files/Code_projects/MCP/save_paper/paper/1_Trout_optical-coherence-tomography-with-fluorescein_2026.pdf`

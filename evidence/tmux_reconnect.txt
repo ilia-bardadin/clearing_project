@@ -1,0 +1,5 @@
+$ tmux ls
+hw3: 1 windows (created Wed Dec  2 12:01:17 2026)
+$ tail -n 20 scenario/journal.log
+2026-12-02 12:01:49 начало сценария: модель qwen35, раундов не больше 3
+2026-12-02 12:01:49 раунд 1: generator начал

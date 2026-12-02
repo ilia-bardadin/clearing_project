@@ -1,0 +1,28 @@
+[project]
+name = "paper-fetch-mcp"
+version = "0.1.0"
+description = "Local MCP server for finding and verifying freely accessible scientific papers"
+requires-python = ">=3.11"
+dependencies = [
+    "defusedxml>=0.7.1,<0.8",
+    "httpcore>=1.0,<1.1",
+    "httpx>=0.28,<0.29",
+    "mcp>=2.3,<3",
+    "pydantic>=2.11,<3",
+    "pypdf>=6.21,<7",
+    "beautifulsoup4>=4.13,<5",
+]
+
+[project.scripts]
+paper-fetch-mcp = "paper_fetch_mcp.server:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

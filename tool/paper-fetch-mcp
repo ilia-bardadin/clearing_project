@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -eu
+
+tool_dir="$(cd "$(dirname "$0")" && pwd)"
+root="${PAPER_FETCH_ROOT:-$tool_dir/vendor/paper-fetch}"
+if [[ -z "${PAPER_FETCH_ROOT:-}" && ! -x "$root/.venv/bin/paper-fetch-mcp" ]]; then
+    root="$HOME/My_files/Code_projects/MCP/save_paper"
+fi
+if [[ ! -x "$root/.venv/bin/paper-fetch-mcp" ]]; then
+    printf 'Install Paper Fetch with: uv sync --locked --no-dev --project %s/vendor/paper-fetch\n' "$tool_dir" >&2
+    exit 2
+fi
+
+export PYTHONDONTWRITEBYTECODE=1
+if [[ "${1:-}" == --selftest ]]; then
+    cd "$root"
+    export PYTHONPATH="$PWD"
+    exec .venv/bin/python "$tool_dir/article_download_mcp.py" --probe
+fi
+
+export PAPER_FETCH_LIBRARY="${PAPER_FETCH_LIBRARY:-${tool_dir%/*}/literature}"
+options=()
+if [[ -f "$root/.env" ]]; then
+    options=(--env-file "$root/.env")
+fi
+exec uv --directory "$root" run --no-sync --no-cache ${options[@]+"${options[@]}"} -- python "$tool_dir/article_download_mcp.py" "$@"

@@ -10,5 +10,10 @@ paper/
 
 # Локальные входы и промежуточные файлы сценария ДЗ 3.
 /literature/trout2026.pdf
+/literature/[0-9]*_*.pdf
+/literature/index.sqlite3*
+/literature/manifests/
+/literature/objects/
 /bus/.hw3.lock
 /bus/.*.pending.md
+/scenario/run_*.log
