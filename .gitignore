@@ -7,3 +7,8 @@ __pycache__/
 .ipynb_checkpoints/
 data/
 paper/
+
+# Локальные входы и промежуточные файлы сценария ДЗ 3.
+/literature/trout2026.pdf
+/bus/.hw3.lock
+/bus/.*.pending.md
